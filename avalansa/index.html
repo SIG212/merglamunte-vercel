@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autoevaluator Risc Avalanșă · Salvamont România</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e8eef4;
+    --surface: #ffffff;
+    --surface2: #f0f4f8;
+    --border: #c8d4de;
+    --text: #1a2530;
+    --muted: #6b7e8f;
+    --accent: #1a3a5c;
+    --shadow: 0 2px 12px rgba(26,58,92,0.10);
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 28px 24px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '❄';
+    position: absolute;
+    font-size: 280px;
+    opacity: 0.04;
+    right: -50px; top: -70px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .logo-badge {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 5px;
+    padding: 3px 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+  }
+  header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(26px, 7vw, 50px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  header h1 em { color: #f4c842; font-style: normal; }
+  header p { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.6); }
+  .danger-scale {
+    display: flex;
+    max-width: 320px;
+    margin: 16px auto 0;
+    border-radius: 4px;
+    overflow: hidden;
+    height: 5px;
+    gap: 2px;
+  }
+  .danger-scale div { flex: 1; }
+  .ds1{background:#43a047}.ds2{background:#fdd835}.ds3{background:#fb8c00}.ds4{background:#e53935}.ds5{background:#880e4f}
+
+  /* INTRO */
+  .intro { max-width: 840px; margin: 24px auto 0; padding: 0 16px; }
+  .intro-box {
+    background: #fff8e1;
+    border-left: 4px solid #f4c842;
+    border-radius: 0 8px 8px 0;
+    padding: 11px 16px;
+    font-size: 13px;
+    color: #5a4200;
+    line-height: 1.55;
+  }
+  .intro-box strong { color: #c0392b; }
+
+  /* GRID */
+  .grid {
+    max-width: 840px;
+    margin: 18px auto 0;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media(max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+  /* SECTION */
+  .section {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .section.full { grid-column: 1 / -1; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--accent);
+    color: #fff;
+  }
+  .section-icon { font-size: 20px; }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+  .section-body { padding: 10px 14px; }
+  .full .section-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+  }
+  @media(max-width: 600px) { .full .section-body { grid-template-columns: 1fr; } }
+
+  /* QUESTION ROW */
+  .q-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 4px;
+    border-bottom: 1px solid #eef1f4;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.12s;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .q-row:last-child { border-bottom: none; }
+  .q-row:hover { background: #f4f7fa; }
+  .q-text { flex: 1; font-size: 13px; color: var(--text); line-height: 1.4; }
+  .q-pts {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 40px;
+    text-align: right;
+    flex-shrink: 0;
+    transition: color 0.15s;
+  }
+  .q-row.active .q-pts { color: #c0392b; font-weight: 500; }
+
+  /* TOGGLE SWITCH */
+  .toggle {
+    width: 34px; height: 18px;
+    border-radius: 9px;
+    background: #cdd8e3;
+    position: relative;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    top: 3px; left: 3px;
+    transition: left 0.18s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+  }
+  .q-row.active .toggle { background: #c0392b; }
+  .q-row.active .toggle::after { left: 19px; }
+
+  /* SCORE STRIP */
+  .score-strip { max-width: 840px; margin: 16px auto 0; padding: 0 16px; }
+  .score-card {
+    background: var(--accent);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow);
+  }
+  .score-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 56px;
+    font-weight: 800;
+    color: #f4c842;
+    line-height: 1;
+    min-width: 64px;
+  }
+  .score-info { flex: 1; }
+  .score-sit {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+  .score-sub { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+  .score-bar-wrap {
+    width: 100%;
+    background: rgba(255,255,255,0.12);
+    border-radius: 4px;
+    height: 7px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #43a047, #fdd835, #fb8c00, #e53935);
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .score-range-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* RESULT */
+  .result-wrap { max-width: 840px; margin: 14px auto 0; padding: 0 16px; display: none; }
+  .result-card {
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    animation: popIn 0.3s ease;
+  }
+  @keyframes popIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+  .result-safe    { background: #e8f5e9; border: 2px solid #43a047; }
+  .result-suspect { background: #fff8e1; border: 2px solid #fb8c00; }
+  .result-danger  { background: #ffebee; border: 2px solid #c62828; }
+
+  .res-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .res-emoji { font-size: 32px; line-height: 1; }
+  .res-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+    color: #fff;
+  }
+  .result-safe    .res-badge { background: #2e7d32; }
+  .result-suspect .res-badge { background: #e65100; }
+  .result-danger  .res-badge { background: #b71c1c; }
+
+  .res-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+  .result-safe    .res-name { color: #1b5e20; }
+  .result-suspect .res-name { color: #bf360c; }
+  .result-danger  .res-name { color: #b71c1c; }
+
+  .res-desc { font-size: 13.5px; line-height: 1.65; margin-bottom: 12px; }
+  .res-advice {
+    background: rgba(0,0,0,0.05);
+    border-radius: 7px;
+    padding: 11px 14px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .res-advice strong { display: block; margin-bottom: 3px; font-weight: 600; }
+
+  /* TIPS */
+  .tips-wrap { max-width: 840px; margin: 14px auto 0; padding: 0 16px; }
+  .tips-box {
+    background: var(--accent);
+    color: rgba(255,255,255,0.82);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    font-size: 12.5px;
+    line-height: 1.7;
+    box-shadow: var(--shadow);
+  }
+  .tips-box strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #f4c842;
+    margin-bottom: 8px;
+  }
+  .tips-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .tips-list li::before { content: '→ '; color: #f4c842; font-weight: 700; }
+
+  /* ACTIONS */
+  .actions { max-width: 840px; margin: 14px auto 0; padding: 0 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #142d48; }
+  .btn-secondary { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  .btn-secondary:hover { background: rgba(26,58,92,0.07); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 28px 20px 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 840px;
+    margin: 0 auto;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media print {
+    body { background: #fff; }
+    header, .score-card, .tips-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .actions { display: none; }
+    .result-wrap { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-row">
+    <span class="logo-badge">Salvamont România</span>
+    <span class="logo-badge">ICAR</span>
+    <span class="logo-badge">Salvamont</span>
+  </div>
+  <h1>Autoevaluator al riscului<br>local de <em>avalanșă</em></h1>
+  <p>evaluează riscul de avalanșă pe un traseu montan</p>
+  <div class="danger-scale">
+    <div class="ds1"></div><div class="ds2"></div><div class="ds3"></div><div class="ds4"></div><div class="ds5"></div>
+  </div>
+</header>
+
+<div class="intro">
+  <div class="intro-box">
+    <strong>Toate întrebările sunt obligatorii.</strong>
+    Orice răspuns notat cu <strong>„NU"</strong> înseamnă 0 puncte.
+    Dacă DA — activează comutatorul pentru a adăuga punctele la scor.
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- 1. STAREA METEO -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🌨️</span>
+      <div class="section-title">Starea meteo,<br>anterioară și prezentă</div>
+    </div>
+    <div class="section-body">
+      <div class="q-row" onclick="toggle(this)" data-pts="3">
+        <div class="toggle"></div>
+        <div class="q-text">A plouat în ultimele trei zile?</div>
+        <div class="q-pts">+3 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="3">
+        <div class="toggle"></div>
+        <div class="q-text">A nins mai mult de 3 cm în ultimele 3 zile?</div>
+        <div class="q-pts">+3 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="3">
+        <div class="toggle"></div>
+        <div class="q-text">A bătut vântul peste zăpadă în ultimele 5 zile?</div>
+        <div class="q-pts">+3 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="1">
+        <div class="toggle"></div>
+        <div class="q-text">Temperatura aerului este peste 0 grade Celsius?</div>
+        <div class="q-pts">+1 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="3">
+        <div class="toggle"></div>
+        <div class="q-text">Vizibilitate redusă (noapte, ceață)?</div>
+        <div class="q-pts">+3 pct</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STAREA ZĂPEZII -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">❄️</span>
+      <div class="section-title">Starea zăpezii</div>
+    </div>
+    <div class="section-body">
+      <div class="q-row" onclick="toggle(this)" data-pts="3">
+        <div class="toggle"></div>
+        <div class="q-text">Zăpadă adâncă (înfunzi piciorul 20–40 cm)?</div>
+        <div class="q-pts">+3 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="5">
+        <div class="toggle"></div>
+        <div class="q-text">Zăpadă foarte adâncă (înfunzi piciorul peste 40 cm)?</div>
+        <div class="q-pts">+5 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="2">
+        <div class="toggle"></div>
+        <div class="q-text">Zăpadă umedă?</div>
+        <div class="q-pts">+2 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="1">
+        <div class="toggle"></div>
+        <div class="q-text">Strat de zăpadă neregulat (grosime, structură)?</div>
+        <div class="q-pts">+1 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="5">
+        <div class="toggle"></div>
+        <div class="q-text">Cornișe?</div>
+        <div class="q-pts">+5 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="3">
+        <div class="toggle"></div>
+        <div class="q-text">Strat intern fragil? Posibil după chiciură sau pe versant fără soare după frig?</div>
+        <div class="q-pts">+3 pct</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ISTORIC NIVOLOGIC ZONAL -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🌡️</span>
+      <div class="section-title">Istoric nivologic zonal</div>
+    </div>
+    <div class="section-body">
+      <div class="q-row" onclick="toggle(this)" data-pts="4">
+        <div class="toggle"></div>
+        <div class="q-text">Avalanșă produsă în timpul zilei?</div>
+        <div class="q-pts">+4 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="2">
+        <div class="toggle"></div>
+        <div class="q-text">Avalanșă produsă ieri sau alaltăieri?</div>
+        <div class="q-pts">+2 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="1">
+        <div class="toggle"></div>
+        <div class="q-text">Fisuri în stratul de zăpadă?</div>
+        <div class="q-pts">+1 pct</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. RELIEFUL TRASEULUI -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">⛰️</span>
+      <div class="section-title">Relieful traseului</div>
+    </div>
+    <div class="section-body">
+      <div class="q-row" onclick="toggle(this)" data-pts="4">
+        <div class="toggle"></div>
+        <div class="q-text">Traseu fără adăpost?</div>
+        <div class="q-pts">+4 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="1">
+        <div class="toggle"></div>
+        <div class="q-text">Traseu expus (avalanșe, crevase)?</div>
+        <div class="q-pts">+1 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="1">
+        <div class="toggle"></div>
+        <div class="q-text">Traseu rar folosit?</div>
+        <div class="q-pts">+1 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="4">
+        <div class="toggle"></div>
+        <div class="q-text">Traseu cu pante înclinate 30 grade și peste?</div>
+        <div class="q-pts">+4 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="2">
+        <div class="toggle"></div>
+        <div class="q-text">Traseu dominat de pante înclinate 30 grade și peste?</div>
+        <div class="q-pts">+2 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="1">
+        <div class="toggle"></div>
+        <div class="q-text">Traseu cu pante înclinate convexe?</div>
+        <div class="q-pts">+1 pct</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. NIVELUL DE PREGĂTIRE (full width) -->
+  <div class="section full">
+    <div class="section-header">
+      <span class="section-icon">🎒</span>
+      <div class="section-title">Nivelul de pregătire și dotare al grupului</div>
+    </div>
+    <div class="section-body">
+      <div class="q-row" onclick="toggle(this)" data-pts="1">
+        <div class="toggle"></div>
+        <div class="q-text">Excursioniști cu nivel tehnic redus?</div>
+        <div class="q-pts">+1 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="1">
+        <div class="toggle"></div>
+        <div class="q-text">Excursioniști cu condiție fizică slabă?</div>
+        <div class="q-pts">+1 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="1">
+        <div class="toggle"></div>
+        <div class="q-text">Excursionist fără echipament (lopată, PIEPS, sondă)?</div>
+        <div class="q-pts">+1 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="1">
+        <div class="toggle"></div>
+        <div class="q-text">Grup de peste 5 persoane?</div>
+        <div class="q-pts">+1 pct</div>
+      </div>
+      <div class="q-row" onclick="toggle(this)" data-pts="1">
+        <div class="toggle"></div>
+        <div class="q-text">Grup neantrenat pentru acordarea de ajutor?</div>
+        <div class="q-pts">+1 pct</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /grid -->
+
+<!-- SCORE STRIP -->
+<div class="score-strip">
+  <div class="score-card">
+    <div class="score-num" id="scoreNum">0</div>
+    <div class="score-info">
+      <div class="score-sit" id="scoreSit">Selectează factorii prezenți</div>
+      <div class="score-sub">0–7 pct: sigur · 8–22 pct: suspect · 23–55 pct: delicat</div>
+    </div>
+    <div style="width:100%">
+      <div class="score-bar-wrap">
+        <div class="score-bar-fill" id="scoreBar"></div>
+      </div>
+      <div class="score-range-labels">
+        <span>0</span><span>7</span><span>22</span><span>55</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="result-wrap" id="resultWrap">
+  <div class="result-card" id="resultCard">
+    <div class="res-top">
+      <div class="res-emoji" id="resEmoji"></div>
+      <div>
+        <span class="res-badge" id="resBadge"></span>
+        <div class="res-name" id="resName"></div>
+      </div>
+    </div>
+    <p class="res-desc" id="resDesc"></p>
+    <div class="res-advice" id="resAdvice"></div>
+  </div>
+</div>
+
+<!-- TIPS -->
+<div class="tips-wrap">
+  <div class="tips-box">
+    <strong>În orice caz:</strong>
+    <ul class="tips-list">
+      <li>Niciodată să nu intrați într-o zonă închisă</li>
+      <li>Nu plecați singur</li>
+      <li>Consultați buletinele meteorologice, prognozele referitoare la avalanșe și informațiile locale</li>
+      <li>Folosiți materiale adecvate și verificați-le starea</li>
+      <li>Anunțați o persoană de contact pe ce traseu veți merge</li>
+      <li>Urmați sfatul unei persoane experimentate, bună cunoscătoare a zonei pe care doriți să o parcurgeți</li>
+      <li>Nu înaintați în grup, ci unul în spatele celuilalt, la distanță de siguranță</li>
+      <li>Anunțați dacă întârziați</li>
+      <li>Solicitați informații de la profesioniști: salvatori montani, ghizi montani, cabanieri, monitori de schi</li>
+      <li>Considerați că nu există zonă sigură! &nbsp;·&nbsp; Urgențe montane: <strong style="color:#f4c842">0SALVAMONT · 0725 826 668</strong></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ACTIONS -->
+<div class="actions">
+  <button class="btn btn-primary" onclick="window.print()">🖨 Printează / Salvează PDF</button>
+  <button class="btn btn-secondary" onclick="resetAll()">↺ Resetează toate</button>
+</div>
+
+<footer>
+  <p>Realizat de <strong>Ion Sănduloiu</strong>, șef Serviciu Salvamont Argeș</p>
+  <p>Sursa: <a href="https://www.salvamontromania.ro" target="_blank">salvamontromania.ro</a> &nbsp;·&nbsp; ICAR &nbsp;·&nbsp; Salvamont</p>
+  <p style="margin-top:4px;opacity:0.5">Instrument educativ — nu înlocuiește pregătirea profesională și judecata unui specialist.</p>
+</footer>
+
+<script>
+  const MAX = 55;
+
+  const RESULTS = [
+    {
+      min: 0, max: 7,
+      cls: 'result-safe',
+      emoji: '☕',
+      badge: '0–7 puncte',
+      name: 'Situația pare sigură',
+      desc: 'Condițiile generale nu indică un risc major de avalanșă. Rămâi vigilent — condițiile montane se pot schimba rapid și imprevizibil.',
+      advice: '<strong>Recomandare:</strong> Mergeți pe traseu cu precauțiile standard. Supravegheați schimbarea condițiilor. Fiți vigilenți!'
+    },
+    {
+      min: 8, max: 22,
+      cls: 'result-suspect',
+      emoji: '⚠️',
+      badge: '8–22 puncte',
+      name: 'Situație suspectă',
+      desc: 'Există factori de risc semnificativi prezenți. Avalanșele sunt posibile pe pante abrupte și în culoarele expuse.',
+      advice: '<strong>Recomandare:</strong> Mergeți foarte prudent pe acest drum. Evitați trecerile expuse și mergeți de la un adăpost la altul.'
+    },
+    {
+      min: 23, max: 999,
+      cls: 'result-danger',
+      emoji: '🚨',
+      badge: '23–55 puncte',
+      name: 'Situație delicată',
+      desc: 'Condițiile sunt periculoase. Riscul de avalanșă este ridicat și poate afecta inclusiv terenul mai puțin expus.',
+      advice: '<strong>Recomandare:</strong> Este mai bine să se renunțe deocamdată la traseul programat. Abordați-l numai dacă sunteți foarte experimentat.'
+    }
+  ];
+
+  function toggle(el) {
+    el.classList.toggle('active');
+    recalc();
+  }
+
+  function recalc() {
+    let score = 0;
+    document.querySelectorAll('.q-row.active').forEach(r => {
+      score += parseInt(r.dataset.pts);
+    });
+
+    // Score number
+    document.getElementById('scoreNum').textContent = score;
+
+    // Progress bar
+    document.getElementById('scoreBar').style.width = Math.min(100, (score / MAX) * 100) + '%';
+
+    // Situation label
+    let sit = 'Selectează factorii prezenți';
+    if (score > 0) {
+      if (score <= 7)  sit = 'Situația pare sigură';
+      else if (score <= 22) sit = 'Situație suspectă';
+      else sit = 'Situație delicată';
+    }
+    document.getElementById('scoreSit').textContent = sit;
+
+    // Result card
+    const wrap = document.getElementById('resultWrap');
+    if (score === 0) { wrap.style.display = 'none'; return; }
+
+    const r = RESULTS.find(x => score >= x.min && score <= x.max);
+    wrap.style.display = 'block';
+    const card = document.getElementById('resultCard');
+    card.className = 'result-card ' + r.cls;
+    document.getElementById('resEmoji').textContent = r.emoji;
+    document.getElementById('resBadge').textContent = r.badge;
+    document.getElementById('resName').textContent = r.name;
+    document.getElementById('resDesc').textContent = r.desc;
+    document.getElementById('resAdvice').innerHTML = r.advice;
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.q-row').forEach(r => r.classList.remove('active'));
+    recalc();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>

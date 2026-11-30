@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>merglamunte.ro | Tot ce ai nevoie sa mergi la munte</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- merglamunte.ro CDN -->
+    <link rel="stylesheet" href="https://merglamunte.ro/cdn/tokens.css">
+    <link rel="stylesheet" href="https://merglamunte.ro/cdn/base.css">
+    <script src="https://merglamunte.ro/cdn/components.js" defer></script>
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #ffffff;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+        }
+        .bento-card {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+            border-radius: 2.5rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .bento-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        }
+        .bg-icon {
+            position: absolute;
+            right: -5%;
+            bottom: -5%;
+            font-size: 12rem;
+            opacity: 0.12;
+            pointer-events: none;
+            transition: transform 0.4s ease;
+            z-index: 0;
+        }
+        .bento-card:hover .bg-icon { transform: scale(1.1) rotate(-5deg); }
+        .card-content { position: relative; z-index: 10; }
+        .btn-action {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.2s ease;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn-action:hover { background: #ffffff; color: #0f172a; }
+        .vote-active-up   { color: #ffffff !important; transform: scale(1.2); }
+        .vote-active-down { color: #000000 !important; transform: scale(1.2); }
+    </style>
+</head>
+<body class="p-6 md:p-12 lg:p-16">
+
+    <mlm-header></mlm-header>
+
+    <main class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8" style="margin-top: 3rem;">
+
+        <section class="md:col-span-8 bento-card bg-emerald-700 p-10 text-white min-h-[350px] flex flex-col justify-between">
+            <i class="fa-solid fa-mountain bg-icon"></i>
+            <div class="card-content">
+                <p class="text-emerald-300 font-bold text-xs uppercase tracking-[0.15em] mb-3">Nu știu unde vreau să merg</p>
+                <h2 class="text-4xl md:text-5xl font-black leading-none tracking-tight">Generator de trasee</h2>
+                <p class="mt-6 text-emerald-100/70 max-w-sm text-lg font-normal">Spui de unde pleci, câte ore vrei să mergi cu mașina, ce dificultate și primești sugestii de trasee.</p>
+            </div>
+            <div class="card-content">
+                <a href="https://merglamunte.ro/trasee" class="btn-action w-fit px-10 py-4 rounded-2xl font-bold mt-8">Găsește trasee</a>
+            </div>
+        </section>
+
+        <section class="md:col-span-4 bento-card bg-sky-600 p-10 text-white flex flex-col justify-between">
+            <i class="fa-solid fa-cloud-sun bg-icon"></i>
+            <div class="card-content">
+                <p class="text-sky-200 font-bold text-xs uppercase tracking-[0.15em] mb-3">Știu unde vreau să merg</p>
+                <h2 class="text-3xl font-black leading-tight tracking-tight">Vreme & Echipament</h2>
+                <p class="mt-3 text-sky-100/70 text-sm font-medium">Analizăm vremea din mai multe surse și îți prezentăm condițiile meteo și lista de echipament recomandată.</p>
+            </div>
+            <div class="card-content">
+                <a href="https://meteo.merglamunte.ro" class="btn-action w-full py-4 rounded-2xl font-bold mt-8">Vezi condițiile</a>
+            </div>
+        </section>
+
+        <section class="md:col-span-5 bento-card bg-zinc-100 border border-zinc-200 p-10 flex flex-col justify-between">
+            <i class="fa-solid fa-house-chimney bg-icon text-zinc-900" style="opacity: 0.05;"></i>
+            <div class="card-content">
+                <p class="text-zinc-500 font-bold text-xs uppercase tracking-[0.15em] mb-3">Vreau să stau la o cabană</p>
+                <h2 class="text-3xl font-black leading-tight tracking-tight text-zinc-900">Analiza cabanelor</h2>
+                <p class="mt-4 text-zinc-600 text-sm font-medium">O listă cu cabanele de munte din Carpați, clasificate în funcție de condițiile pe care le oferă.</p>
+            </div>
+            <div class="card-content">
+                <a href="https://merglamunte.ro/cabane" class="bg-zinc-900 text-white w-full py-4 rounded-2xl font-bold mt-8 hover:bg-zinc-700 transition inline-block text-center">Vezi cabanele</a>
+            </div>
+        </section>
+
+        <section class="md:col-span-7 bento-card bg-slate-900 p-10 text-white flex flex-col justify-between">
+            <i class="fa-solid fa-snowflake bg-icon"></i>
+            <div class="card-content">
+                <p class="text-slate-400 font-bold text-xs uppercase tracking-[0.15em] mb-3">Merg iarna pe munte</p>
+                <h2 class="text-4xl md:text-5xl font-black leading-tight tracking-tight">Calculator avalanșă</h2>
+                <p class="mt-4 text-slate-400 max-w-sm text-lg font-medium">Am digitalizat formularul SALVAMONT de calcul individual al riscului de avalanșă.</p>
+            </div>
+            <div class="card-content">
+                <a href="https://merglamunte.ro/avalansa" class="bg-red-600 hover:bg-red-500 text-white px-10 py-4 rounded-2xl font-bold mt-8 w-fit transition shadow-lg shadow-red-900/20 inline-block text-center">Evaluează riscul</a>
+            </div>
+        </section>
+
+        <section class="md:col-span-12 bento-card bg-orange-500 p-10 md:p-16 text-white flex flex-col md:flex-row items-center justify-between gap-10">
+            <i class="fa-solid fa-users bg-icon text-white" style="opacity: 0.15;"></i>
+            <div class="card-content flex-1 text-center md:text-left">
+                <div class="inline-block bg-black/20 px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-6">În Lucru</div>
+                <p class="text-orange-100 font-bold text-xs uppercase tracking-[0.15em] mb-3">Nu am cu cine să merg</p>
+                <h2 class="text-4xl md:text-5xl font-black leading-tight tracking-tight">Găsește parteneri</h2>
+                <p class="mt-4 text-orange-100/80 text-lg font-medium max-w-xl">Un web-app în care poți crea activități (drumeție, alergat (prin oraș sau trail), ciclism (MTB sau de șosea), schi) și să găsești parteneri de sport. Sau poți participa la activități ale ghizilor sau instructorilor.</p>
+            </div>
+            <div class="card-content flex flex-col items-center">
+                <p class="text-[10px] font-black uppercase tracking-[0.2em] mb-4 text-orange-200">Votează ideea</p>
+                <div class="flex items-center gap-8 bg-black/10 px-8 py-6 rounded-[2.5rem] border border-white/20 shadow-inner">
+                    <button id="upvote-btn" onclick="handleVote(1)" class="text-orange-200/50 hover:text-white transition-all text-3xl">
+                        <i class="fa-solid fa-arrow-up"></i>
+                    </button>
+                    <span id="vote-count" class="font-black text-5xl tabular-nums min-w-[1.2em] text-center">0</span>
+                    <button id="downvote-btn" onclick="handleVote(-1)" class="text-orange-200/50 hover:text-black transition-all text-3xl">
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="md:col-span-12 bento-card bg-white border-2 border-dashed border-zinc-200 p-10 md:p-16 flex flex-col md:flex-row items-center justify-between gap-10">
+            <i class="fa-solid fa-lightbulb bg-icon text-zinc-100"></i>
+            <div class="card-content flex-1 text-center md:text-left">
+                <p class="text-zinc-400 font-bold text-xs uppercase tracking-[0.15em] mb-3">Vrei ceva ce nu găsești aici?</p>
+                <h2 class="text-3xl md:text-4xl font-black leading-tight tracking-tight text-zinc-900">Propune o idee</h2>
+                <p class="mt-4 text-zinc-500 text-lg font-medium max-w-2xl">Adaugă o sugestie nouă de funcționalitate pe platforma asta și o vom analiza.</p>
+            </div>
+            <div class="card-content w-full md:w-auto">
+                <button
+                    data-tally-open="xXPqxo"
+                    data-tally-layout="modal"
+                    data-tally-width="700"
+                    data-tally-emoji-text="👋"
+                    data-tally-emoji-animation="wave"
+                    class="bg-emerald-600 text-white px-10 py-5 rounded-2xl font-black text-xl hover:bg-emerald-700 transition shadow-lg shadow-emerald-200 w-full md:w-auto">
+                    Propune o idee
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <mlm-footer></mlm-footer>
+
+    <script>
+        let currentVote = 0;
+        const voteDisplay = document.getElementById('vote-count');
+
+        async function loadVotesFromServer() {
+            try {
+                const response = await fetch('vote_handler.php');
+                const data = await response.json();
+                if (data.count !== undefined) voteDisplay.innerText = data.count;
+            } catch (error) {
+                console.error("Nu am putut încărca voturile inițiale:", error);
+            }
+        }
+        loadVotesFromServer();
+
+        async function handleVote(voteType) {
+            try {
+                const response = await fetch('vote_handler.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ vote: voteType })
+                });
+                const data = await response.json();
+                if (data.count !== undefined) document.getElementById('vote-count').innerText = data.count;
+            } catch (error) {
+                console.error("Eroare la comunicarea cu serverul:", error);
+            }
+        }
+
+        window.onload = async () => {
+            const response = await fetch('vote_handler.php');
+            const data = await response.json();
+            document.getElementById('vote-count').innerText = data.count || 0;
+        };
+    </script>
+
+</body>
+</html>

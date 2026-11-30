@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Autoevaluare Risc Avalanșă</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-white p-6">
+    <div class="max-w-4xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-6">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Test Autoevaluare Risc Avalanșă</h1>
+            <p class="text-gray-600 mb-6">Răspunde la întrebările de mai jos pentru a evalua riscul traseului tău</p>
+            
+            <div class="space-y-8">
+                <!-- STAREA METEO -->
+                <div class="border-l-4 border-blue-500 pl-4">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <span class="bg-blue-100 p-2 rounded-lg">⛅</span>
+                        Starea meteo, anterioară și prezentă
+                    </h2>
+                    <div class="space-y-3">
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="3">
+                            <span class="text-gray-700">A plouat cu mult (peste 2-3 cm) în ultimele 3 zile?</span>
+                            <span class="ml-auto text-red-600 font-semibold">+3</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="3">
+                            <span class="text-gray-700">A nins mai mult de 3 cm în ultimele 3 zile?</span>
+                            <span class="ml-auto text-red-600 font-semibold">+3</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="3">
+                            <span class="text-gray-700">A bătut vântul peste zăpadă în ultimele 5 zile?</span>
+                            <span class="ml-auto text-red-600 font-semibold">+3</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="1">
+                            <span class="text-gray-700">Vizibilitate redusă (ninsoare, nebulozitate)?</span>
+                            <span class="ml-auto text-orange-600 font-semibold">+1</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="-3">
+                            <span class="text-gray-700">Căldură în zilele anterioare (peste 0 grade Celsius)?</span>
+                            <span class="ml-auto text-green-600 font-semibold">-3</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- STAREA ZĂPEZII -->
+                <div class="border-l-4 border-purple-500 pl-4">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <span class="bg-purple-100 p-2 rounded-lg">❄️</span>
+                        Starea zăpezii
+                    </h2>
+                    <div class="space-y-3">
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="3">
+                            <span class="text-gray-700">Zăpadă adâncă (stratul pacului) 20-40 cm?</span>
+                            <span class="ml-auto text-red-600 font-semibold">+3</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="5">
+                            <span class="text-gray-700">Zăpadă foarte adâncă (stratul pacului peste 40 cm)?</span>
+                            <span class="ml-auto text-red-600 font-semibold">+5</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="2">
+                            <span class="text-gray-700">Zăpadă umedă?</span>
+                            <span class="ml-auto text-orange-600 font-semibold">+2</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="1">
+                            <span class="text-gray-700">Strat de zăpadă întregului (forame, structură)?</span>
+                            <span class="ml-auto text-orange-600 font-semibold">+1</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="5">
+                            <span class="text-gray-700">Cornișe? Pîrtîul duge chiciură sau pe versant fără spare duge fine?</span>
+                            <span class="ml-auto text-red-600 font-semibold">+5</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="-3">
+                            <span class="text-gray-700">Strat intern fragil? Prăbulă duge chiciură sau pe versant fără spare duge fine?</span>
+                            <span class="ml-auto text-green-600 font-semibold">-3</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ISTORIC NIVOLOGIC -->
+                <div class="border-l-4 border-orange-500 pl-4">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <span class="bg-orange-100 p-2 rounded-lg">📊</span>
+                        Istoric nivologic zonală
+                    </h2>
+                    <div class="space-y-3">
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="4">
+                            <span class="text-gray-700">Avalanșă produsă în timpul zilei?</span>
+                            <span class="ml-auto text-red-600 font-semibold">+4</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="2">
+                            <span class="text-gray-700">Avalanșă produsă ieri sau alaltăieri?</span>
+                            <span class="ml-auto text-orange-600 font-semibold">+2</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="4">
+                            <span class="text-gray-700">Fisuri în stratul de zăpadă?</span>
+                            <span class="ml-auto text-red-600 font-semibold">+4</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- RELIEFUL TRASEULUI -->
+                <div class="border-l-4 border-green-500 pl-4">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <span class="bg-green-100 p-2 rounded-lg">🏔️</span>
+                        Relieful traseului
+                    </h2>
+                    <div class="space-y-3">
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="4">
+                            <span class="text-gray-700">Traseu luat adaptec?</span>
+                            <span class="ml-auto text-red-600 font-semibold">+4</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="4">
+                            <span class="text-gray-700">Traseu povéle (scoarțele, croșata)?</span>
+                            <span class="ml-auto text-red-600 font-semibold">+4</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="1">
+                            <span class="text-gray-700">Traseu cu fîrtești?</span>
+                            <span class="ml-auto text-orange-600 font-semibold">+1</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="4">
+                            <span class="text-gray-700">Traseu cu pante îtuclintate 30 grade și peste?</span>
+                            <span class="ml-auto text-red-600 font-semibold">+4</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="2">
+                            <span class="text-gray-700">Traseu demarat de pante înclinate 30 grade și peste?</span>
+                            <span class="ml-auto text-orange-600 font-semibold">+2</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="-1">
+                            <span class="text-gray-700">Traseu cu pante înclinate cev rond?</span>
+                            <span class="ml-auto text-green-600 font-semibold">-1</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- NIVEL PREGĂTIRE -->
+                <div class="border-l-4 border-teal-500 pl-4">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <span class="bg-teal-100 p-2 rounded-lg">👥</span>
+                        Nivel pregătire și dotare al grupului
+                    </h2>
+                    <div class="space-y-3">
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="1">
+                            <span class="text-gray-700">Excursioniști cu nivel tehnic redus?</span>
+                            <span class="ml-auto text-orange-600 font-semibold">+1</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="1">
+                            <span class="text-gray-700">Excursioniști fără echipament (lopată, ARVA, sondă)?</span>
+                            <span class="ml-auto text-orange-600 font-semibold">+1</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="1">
+                            <span class="text-gray-700">Grup mai peste 5 persoane?</span>
+                            <span class="ml-auto text-orange-600 font-semibold">+1</span>
+                        </label>
+                        <label class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 w-5 h-5" data-points="-1">
+                            <span class="text-gray-700">Grup neantrenat pentru acordarea de ajutor?</span>
+                            <span class="ml-auto text-green-600 font-semibold">-1</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REZULTAT -->
+            <div class="mt-8 p-6 bg-gray-50 rounded-xl">
+                <div class="text-center">
+                    <p class="text-sm text-gray-600 mb-2">Scor total</p>
+                    <p id="scor" class="text-6xl font-bold text-gray-800 mb-4">0</p>
+                    <div id="verdict" class="text-xl font-semibold mb-4"></div>
+                    <div id="descriere" class="text-gray-600"></div>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-yellow-50 border-2 border-yellow-200 rounded-lg p-4 text-sm text-gray-700">
+                <p class="font-semibold mb-2">⚠️ În orice caz:</p>
+                <p>Necorespunderea cu trebuie întotdeauna în o zonă închisă! Nu plecați singur! Consultați buletinele meteorologice adecvate și verigicați-le!
+Anunțați o persoana de contact pe cit vișc vor nerge! Urmați atentele și cu spatele celuilalt, la distanță de siguranța!
+Amintiți-vă întotdeauna și Solicitați informații de la cabanierii, membră de seină! Cereadevidzi că un există signor!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const scorElement = document.getElementById('scor');
+        const verdictElement = document.getElementById('verdict');
+        const descriereElement = document.getElementById('descriere');
+
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', calculeazaScor);
+        });
+
+        function calculeazaScor() {
+            let total = 0;
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    total += parseInt(cb.dataset.points);
+                }
+            });
+
+            scorElement.textContent = total;
+
+            // Verdict bazat pe scor
+            if (total <= 7) {
+                verdictElement.textContent = 'Situație pare sigură';
+                verdictElement.className = 'text-xl font-semibold mb-4 text-green-600';
+                descriereElement.textContent = 'Dar să vă aveți grijă și eventual itați atenționările! Suprațineziși și schimbați planurile dacă punctuaie. Fie vigilant!';
+                scorElement.className = 'text-6xl font-bold text-green-600 mb-4';
+            } else if (total <= 22) {
+                verdictElement.textContent = 'Situație suspectă';
+                verdictElement.className = 'text-xl font-semibold mb-4 text-yellow-600';
+                descriereElement.textContent = 'Mergeți foarte prudent pe acest drum. Evitați trecerile expuse și mergeți după un altificial pe unul un alegând la altul.';
+                scorElement.className = 'text-6xl font-bold text-yellow-600 mb-4';
+            } else {
+                verdictElement.textContent = 'Situație delicată';
+                verdictElement.className = 'text-xl font-semibold mb-4 text-red-600';
+                descriereElement.textContent = 'E mai bine se în renunțați după brascul programat. Aplerajile! Hurnul dori, sustați foarte experiedentat.';
+                scorElement.className = 'text-6xl font-bold text-red-600 mb-4';
+            }
+        }
+    </script>
+</body>
+</html>
