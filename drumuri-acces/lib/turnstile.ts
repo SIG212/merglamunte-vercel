@@ -1,0 +1,17 @@
+// Verificare Cloudflare Turnstile — anti-spam pe formulare (comentarii,
+// verificări, propuneri). Fără TURNSTILE_SECRET_KEY setat, verificarea
+// e sărită (util în dev local); în producție, setează cheia în Vercel.
+export async function verifyTurnstile(token: string | null): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true; // dev fallback — nu bloca local fără cheie configurată
+
+  if (!token) return false;
+
+  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ secret, response: token }),
+  });
+  const data = (await res.json()) as { success: boolean };
+  return data.success;
+}
