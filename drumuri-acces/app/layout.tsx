@@ -25,6 +25,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
         />
+        {/* Used by /cabane's editorial design */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=DM+Mono:wght@400;500&display=swap"
+        />
         {/* Shared design system: header/footer web components + tokens */}
         <link rel="stylesheet" href="https://merglamunte.ro/cdn/tokens.css" />
         <link rel="stylesheet" href="https://merglamunte.ro/cdn/base.css" />
