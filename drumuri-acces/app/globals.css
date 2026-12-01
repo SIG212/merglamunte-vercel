@@ -460,3 +460,84 @@ h1.page-title {
   color: #000000 !important;
   transform: scale(1.2);
 }
+
+/* ---- /trasee (generator de trasee) ---- */
+.trasee-fg { display: flex; flex-direction: column; gap: 6px; }
+.trasee-fg label {
+  font-size: 9px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.45);
+}
+.trasee-fg input, .trasee-fg select {
+  appearance: none;
+  background: rgba(255,255,255,0.1);
+  border: 1.5px solid rgba(255,255,255,0.18);
+  border-radius: 0.75rem;
+  padding: 10px 14px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px; font-weight: 500;
+  color: #ffffff;
+  width: 100%;
+  transition: border-color 0.15s, background 0.15s;
+}
+.trasee-fg input::placeholder { color: rgba(255,255,255,0.35); }
+.trasee-fg select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='rgba(255,255,255,0.5)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-color: rgba(255,255,255,0.1);
+  padding-right: 32px; cursor: pointer;
+}
+.trasee-fg select option { background: #064e35; color: #fff; }
+.trasee-fg input:focus, .trasee-fg select:focus {
+  outline: none;
+  border-color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.15);
+}
+
+.trasee-trail-card {
+  background: #ffffff;
+  border: 1.5px solid #e4e4e7;
+  border-radius: 2rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), box-shadow 0.22s, border-color 0.2s;
+}
+.trasee-trail-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(15,23,42,0.12);
+  border-color: transparent;
+}
+.trasee-card-img {
+  height: 165px; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+}
+.trasee-card-img img { width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.35s; }
+.trasee-trail-card:hover .trasee-card-img img { transform: scale(1.06); }
+.trasee-card-watermark {
+  position:absolute;bottom:-10px;right:-4px;
+  font-size:90px;color:rgba(255,255,255,0.07);
+  transform:rotate(-10deg);pointer-events:none;line-height:1;
+}
+.trasee-badge {
+  font-size:9px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px;backdrop-filter:blur(8px);
+}
+.trasee-b-usor  { background:rgba(209,250,229,0.92);color:#065f46; }
+.trasee-b-mediu { background:rgba(254,243,199,0.92);color:#92400e; }
+.trasee-b-greu  { background:rgba(254,226,226,0.92);color:#991b1b; }
+.trasee-stat-chip { background:#f4f4f5;border-radius:0.6rem;padding:6px 4px;text-align:center; }
+
+@media(max-width:640px){
+  .trasee-filter-grid { grid-template-columns: 1fr 1fr !important; }
+  .trasee-filter-grid #btn-search { grid-column: 1 / -1; width: 100%; }
+}
+
+@keyframes trasee-spin { to { transform: rotate(360deg); } }
+.trasee-spinner {
+  width:36px;height:36px;border:3px solid #e4e4e7;
+  border-top-color:#059669;border-radius:50%;
+  animation:trasee-spin 0.65s linear infinite;margin:0 auto 1rem;
+}
+#ac-list div { font-family:'Outfit',sans-serif !important; }
