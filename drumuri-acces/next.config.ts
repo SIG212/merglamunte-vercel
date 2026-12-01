@@ -6,7 +6,14 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   turbopack: {
     rules: {
-      "*.css": {
+      // Scoped to globals.css by filename (not "*.css"): a wildcard here
+      // would also intercept every *.module.css file (cabane, avalansa),
+      // routing them through the Tailwind loader instead of Turbopack's
+      // native CSS Modules pipeline — the imported `styles` object would
+      // then have no class mappings at all, silently rendering every
+      // `styles['x']` as undefined. Only globals.css actually uses
+      // `@import "tailwindcss"` / `@theme`, so only it needs this loader.
+      "globals.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
