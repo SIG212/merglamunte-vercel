@@ -20,6 +20,14 @@ export default function MeteoSelection() {
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
   const [altitude, setAltitude] = useState(2000);
 
+  // Open-Meteo's forecast endpoint is called with forecast_days=16, so it has
+  // no data past today + 15 days — picking a later date fails with a generic
+  // fetch error on the forecast page. Cap the picker so that can't happen.
+  const minDate = new Date().toISOString().split('T')[0];
+  const maxDateObj = new Date();
+  maxDateObj.setDate(maxDateObj.getDate() + 15);
+  const maxDate = maxDateObj.toISOString().split('T')[0];
+
   const selectedMountain = MOUNTAINS.find((m) => m.id === selectedMountainId);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -75,9 +83,12 @@ export default function MeteoSelection() {
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
+                min={minDate}
+                max={maxDate}
                 required
                 className="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-2xl px-5 py-4 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none transition-all cursor-pointer hover:bg-slate-100"
               />
+              <p className="text-xs text-slate-400 ml-1">Prognoza este disponibilă doar pentru următoarele 16 zile.</p>
             </div>
 
             <div className="space-y-3">

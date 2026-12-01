@@ -28,6 +28,16 @@ export default function MeteoForecast() {
     const mountain = MOUNTAINS.find(m => m.id === mountainId);
 
     const { data: weather, isLoading, isError } = useWeather(mountainId, date, altitude);
+    const isDateOutOfRange = date
+        ? (() => {
+              const requested = new Date(`${date}T00:00:00`);
+              const today = new Date();
+              today.setHours(0, 0, 0, 0);
+              const maxDate = new Date(today);
+              maxDate.setDate(maxDate.getDate() + 15);
+              return requested < today || requested > maxDate;
+          })()
+        : false;
     const hasSnowOnTrail = (weather?.trailSnow?.max || 0) > 0 || (weather?.anmSnowDepth || 0) > 0;
     const snowCoverageCm = Math.max(weather?.trailSnow?.max || 0, weather?.anmSnowDepth || 0);
 
@@ -342,8 +352,20 @@ export default function MeteoForecast() {
                     </div>
                 ) : isError ? (
                     <div className="bg-red-50 border border-red-200 rounded-bento p-8 text-center text-red-950">
-                        <p className="font-bold mb-4 font-black">Eroare la preluarea datelor.</p>
-                        <button onClick={() => window.location.reload()} className="px-6 py-3 bg-red-100 hover:bg-red-200 rounded-2xl text-xs font-bold uppercase tracking-widest transition-colors font-sans border border-red-200">Reîncearcă</button>
+                        {isDateOutOfRange ? (
+                            <>
+                                <p className="font-bold mb-2 font-black">Data aleasă este în afara perioadei disponibile.</p>
+                                <p className="text-sm text-red-900/70 mb-4">Prognoza meteo este disponibilă doar pentru azi și următoarele 15 zile.</p>
+                            </>
+                        ) : (
+                            <p className="font-bold mb-4 font-black">Eroare la preluarea datelor.</p>
+                        )}
+                        <button
+                            onClick={() => (isDateOutOfRange ? router.push('/meteo') : window.location.reload())}
+                            className="px-6 py-3 bg-red-100 hover:bg-red-200 rounded-2xl text-xs font-bold uppercase tracking-widest transition-colors font-sans border border-red-200"
+                        >
+                            {isDateOutOfRange ? 'Alege altă dată' : 'Reîncearcă'}
+                        </button>
                     </div>
                 ) : (
                     <div className="space-y-6">
