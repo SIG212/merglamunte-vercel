@@ -1,6 +1,5 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import SiteHeader from '@/components/SiteHeader';
 import ExplorerData from './ExplorerData';
 
 export const metadata: Metadata = {
@@ -12,7 +11,6 @@ export const metadata: Metadata = {
 export default function DrumuriAccesPage() {
   return (
     <>
-      <SiteHeader />
       <div className="page-header">
         <div className="page-header-inner">
           <div className="page-label">MergLaMunte</div>
