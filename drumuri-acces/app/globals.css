@@ -23,6 +23,7 @@
    duplicated because Tailwind v4 @theme needs its own static values to
    generate utilities; worth consolidating into one source later. */
 @theme {
+  --font-sans: "Outfit", sans-serif;
   --color-alpine-emerald: #059669;
   --color-alpine-slate: #0f172a;
   --color-alpine-orange: #f97316;
