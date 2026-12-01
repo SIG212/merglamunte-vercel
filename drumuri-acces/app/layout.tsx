@@ -30,9 +30,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=DM+Mono:wght@400;500&display=swap"
         />
-        {/* Shared design system: header/footer web components + tokens */}
-        <link rel="stylesheet" href="https://merglamunte.ro/cdn/tokens.css" />
-        <link rel="stylesheet" href="https://merglamunte.ro/cdn/base.css" />
+        {/* tokens.css/base.css are pulled into globals.css via @import ...
+            layer(base) instead of linked here directly, so their reset
+            rules land in @layer base and Tailwind utilities can still
+            override them (see globals.css for why). */}
       </head>
       <body className="min-h-full flex flex-col">
         <Script src="https://merglamunte.ro/cdn/components.js" strategy="beforeInteractive" />

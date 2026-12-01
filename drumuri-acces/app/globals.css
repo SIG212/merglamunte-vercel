@@ -1,3 +1,20 @@
+/* These two @import ... layer(base) statements must come before
+   `@import "tailwindcss"` below: @import "tailwindcss" expands inline into
+   real compiled CSS content at build time, and CSS requires every @import
+   to precede all non-import/non-@layer content in the file. Pulling the
+   shared design-system stylesheets in here (instead of as plain <link>
+   tags in layout.tsx) puts their reset rules in @layer base. cdn/base.css
+   ships the exact same unlayered `* { margin: 0; padding: 0; }` reset
+   that was just fixed locally below — loaded as a bare <link>, it would
+   still beat every Tailwind utility class regardless of that local fix,
+   since unlayered CSS always wins over @layer utilities no matter which
+   stylesheet it came from. Tailwind's own `@layer theme, base, components,
+   utilities;` order statement (inside the expanded tailwindcss import)
+   still places "base" correctly relative to "utilities" even though it's
+   registered here first — cascade layers merge by name, not just by the
+   first statement's order. */
+@import "https://merglamunte.ro/cdn/tokens.css" layer(base);
+@import "https://merglamunte.ro/cdn/base.css" layer(base);
 @import "tailwindcss";
 
 /* Tailwind utility aliases for the meteo module (ported from its own
