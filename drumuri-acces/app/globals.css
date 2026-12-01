@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* Tailwind utility aliases for the meteo module (ported from its own
+   Tailwind config), so classes like text-alpine-emerald / rounded-bento
+   work as utilities here too. Same hex values as the plain vars below —
+   duplicated because Tailwind v4 @theme needs its own static values to
+   generate utilities; worth consolidating into one source later. */
+@theme {
+  --color-alpine-emerald: #059669;
+  --color-alpine-slate: #0f172a;
+  --color-alpine-orange: #f97316;
+  --radius-bento: 2.5rem;
+}
+
 :root {
   --alpine-emerald:   #059669;
   --alpine-emerald-d: #047857;
@@ -20,7 +32,6 @@
   --amber:  #f59e0b; --amber-bg: #fffbeb; --amber-ring: #fde68a;
   --green:  #059669; --green-bg: #ecfdf5; --green-ring: #a7f3d0;
 
-  --radius-bento: 2rem;
   --radius-pill:  9999px;
   --radius-ctrl:  0.9rem;
 
