@@ -2,10 +2,8 @@
 -- ori fără duplicate (on conflict do nothing pe masive.slug și pe
 -- drumuri(masiv_id, slug)).
 --
--- ATENȚIE la rândul #10 (Râșnov-Glăjărie): am pus masivul Bucegi, dar sursele
--- găsite online nu sunt clare — verifică și corectează dacă nu e corect, cu:
---   update drumuri set masiv_id = (select id from masive where slug = '<masiv-corect>')
---   where slug = 'rasnov-glajerie';
+-- Masive confirmate/corectate manual de Sig: Bicazu Ardelean-Poiana Stânile
+-- e Ceahlău (nu Hășmaș), iar Șimon-Valea Șimon e Bucegi (nu Gutâi).
 --
 -- "Victoria-Valea Vistei" din lista ta nu apare mai jos: există deja în
 -- seed.sql sub masivul Făgăraș (slug valea-vistei), deci ar fi fost duplicat.
@@ -19,9 +17,8 @@ insert into masive (slug, nume, regiune) values
   ('tibles',          'Munții Țibleș',    'Maramureș / Bistrița-Năsăud'),
   ('ciucas',          'Munții Ciucaș',    'Prahova / Brașov'),
   ('vladeasa',        'Munții Vlădeasa',  'Cluj / Bihor'),
-  ('hasmas',          'Munții Hășmaș',    'Harghita / Neamț'),
+  ('ceahlau',         'Munții Ceahlău',   'Neamț'),
   ('piatra-craiului', 'Piatra Craiului',  'Brașov / Argeș'),
-  ('gutai',           'Munții Gutâi',     'Maramureș'),
   ('calimani',        'Munții Călimani',  'Suceava / Mureș / Bistrița-Năsăud'),
   ('parang',          'Munții Parâng',    'Gorj / Hunedoara'),
   ('cindrel',         'Munții Cindrel',   'Sibiu')
@@ -36,7 +33,7 @@ from (values
   ('ciucas',          'cheia-cabana-ciucas',             'Cheia',                'Cabana Ciucaș',                       null::text, 3, true),
   ('vladeasa',        'valea-visagului-cabana-vladeasa', 'Valea Vișagului',      'Cabana Vlădeasa',                     null::text, 2, false),
   ('vladeasa',        'rogojel-cabana-vladeasa',         'Rogojel',              'Cabana Vlădeasa',                     null::text, 2, false),
-  ('hasmas',          'bicazu-ardelean-poiana-stanile',  'Bicazu Ardelean',      'Poiana Stânile',                      null::text, 3, true),
+  ('ceahlau',         'bicazu-ardelean-poiana-stanile',  'Bicazu Ardelean',      'Poiana Stânile',                      null::text, 3, true),
   ('bucegi',          'bustenii-cabana-diham',           'Bușteni',              'Cabana Diham',                        null::text, 3, false),
   ('fagaras',         'porumbacu-cariera-negoiu',        'Porumbacu de Sus',     'Cariera de piatră Negoiu',            null::text, 2, false),
   ('bucegi',          'rasnov-glajerie',                 'Râșnov',               'Glăjărie',                            null::text, 2, true),
@@ -45,7 +42,7 @@ from (values
   ('retezat',         'campul-lui-neag-valea-buta',      'Câmpu lui Neag',       'Valea Buta',                          null::text, 2, false),
   ('piatra-craiului', 'zarnesti-botorog-magura',         'Zărnești',             'Măgura (prin Fântâna lui Botorog)',   null::text, 2, true),
   ('piatra-craiului', 'magura-pestera',                  'Măgura',               'Peștera',                             null::text, 3, false),
-  ('gutai',           'simon-valea-simon-gutai',         'Șimon',                'Valea Șimon (spre Guțâi)',            null::text, 1, true),
+  ('bucegi',          'simon-valea-simon-gutai',         'Șimon',                'Valea Șimon (spre Guțâi)',            null::text, 1, true),
   ('calimani',        'gura-haitii-cariera-sulf',        'Gura Haitii',          'Cariera de sulf Călimani',            null::text, 1, false),
   ('vladeasa',        'ic-ponor-padis',                  'Ic Ponor',             'Padiș',                               null::text, 1, false),
   ('vladeasa',        'padis-cetatile-radesei',          'Padiș',                'Cetățile Rădesei',                   null::text, 1, false),
