@@ -1,6 +1,5 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import SiteHeader from '@/components/SiteHeader';
 import { getMasivBySlug, getDrumBySlug } from '@/lib/drumuri';
 import { roadCaption } from '@/lib/vocabular';
 import DrumDetailData from './DrumDetailData';
@@ -24,7 +23,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default function DrumDetailPage({ params }: { params: Params }) {
   return (
     <>
-      <SiteHeader />
       <Suspense fallback={<DetailFallback />}>
         <DrumDetailData params={params} />
       </Suspense>

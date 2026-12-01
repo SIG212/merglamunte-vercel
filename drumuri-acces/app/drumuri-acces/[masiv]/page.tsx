@@ -1,7 +1,6 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import SiteHeader from '@/components/SiteHeader';
 import { getMasivBySlug } from '@/lib/drumuri';
 import MasivDrumuriData from './MasivDrumuriData';
 
@@ -20,7 +19,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default function MasivPage({ params }: { params: Params }) {
   return (
     <>
-      <SiteHeader />
       <Suspense fallback={<MasivFallback />}>
         <MasivDrumuriData params={params} />
       </Suspense>

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Starea drumurilor de munte | MergLaMunte",
+  title: "MergLaMunte | Tot ce ai nevoie sa mergi la munte",
   description:
-    "Stare actualizată a drumurilor de acces montan: dificultate, tip vehicul recomandat, confirmări recente de la comunitate.",
+    "Generator de trasee, vreme și echipament, analiza cabanelor, calculator avalanșă și starea drumurilor de acces montan — totul într-un singur loc.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -20,8 +21,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0&display=swap"
         />
+        <link
+          rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        />
+        {/* Shared design system: header/footer web components + tokens */}
+        <link rel="stylesheet" href="https://merglamunte.ro/cdn/tokens.css" />
+        <link rel="stylesheet" href="https://merglamunte.ro/cdn/base.css" />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Script src="https://merglamunte.ro/cdn/components.js" strategy="beforeInteractive" />
+        <mlm-header></mlm-header>
+        {children}
+        <mlm-footer></mlm-footer>
+      </body>
     </html>
   );
 }
