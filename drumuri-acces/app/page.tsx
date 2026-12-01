@@ -91,6 +91,31 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="md:col-span-12 bento-card bg-amber-600 p-10 md:p-16 text-white flex flex-col md:flex-row items-center justify-between gap-10">
+        <i className="fa-solid fa-road bg-icon" style={{ opacity: 0.15 }} />
+        <div className="card-content flex-1 text-center md:text-left">
+          <p className="text-amber-100 font-bold text-xs uppercase tracking-[0.15em] mb-3">
+            Vreau să ajung cu mașina
+          </p>
+          <h2 className="text-4xl md:text-5xl font-black leading-tight tracking-tight">
+            Starea drumurilor de acces
+          </h2>
+          <p className="mt-4 text-amber-100/80 text-lg font-medium max-w-xl">
+            Un catalog cu drumurile de acces către poteci și cabane: durată, dificultate pe o
+            scară 1–3 și accesibilitate iarna, confirmate de alți membri care au trecut recent pe
+            acolo.
+          </p>
+        </div>
+        <div className="card-content">
+          <Link
+            href="/drumuri-acces"
+            className="bg-white text-amber-700 px-10 py-4 rounded-2xl font-bold w-fit transition hover:bg-amber-50 inline-block text-center"
+          >
+            Vezi drumurile de acces
+          </Link>
+        </div>
+      </section>
+
       <section className="md:col-span-12 bento-card bg-orange-500 p-10 md:p-16 text-white flex flex-col md:flex-row items-center justify-between gap-10">
         <i className="fa-solid fa-users bg-icon text-white" style={{ opacity: 0.15 }} />
         <div className="card-content flex-1 text-center md:text-left">

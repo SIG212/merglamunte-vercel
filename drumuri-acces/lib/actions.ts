@@ -2,6 +2,7 @@
 
 import { sql } from './db';
 import { verifyTurnstile } from './turnstile';
+import { uploadPozaFile } from './storage';
 import type { Vehicul, Rezultat } from './types';
 
 export async function addLike(drumId: number) {
@@ -42,6 +43,29 @@ export async function addVerificare(params: {
       ${params.drumId}, ${params.dataParcurgere}, ${params.vehicul}, ${params.rezultat},
       ${params.comentariu?.trim() || null}, false
     )
+  `;
+  return { ok: true };
+}
+
+export async function addPoza(
+  drumId: number,
+  formData: FormData,
+  turnstileToken: string | null
+) {
+  const verified = await verifyTurnstile(turnstileToken);
+  if (!verified) return { ok: false, error: 'Verificare anti-spam eșuată. Încearcă din nou.' };
+
+  const file = formData.get('poza');
+  if (!(file instanceof File) || file.size === 0) {
+    return { ok: false, error: 'Selectează o poză.' };
+  }
+
+  const uploaded = await uploadPozaFile(file);
+  if ('error' in uploaded) return { ok: false, error: uploaded.error };
+
+  await sql`
+    insert into poze (drum_id, url, sursa, approved)
+    values (${drumId}, ${uploaded.url}, 'user', false)
   `;
   return { ok: true };
 }

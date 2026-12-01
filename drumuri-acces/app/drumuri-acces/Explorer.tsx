@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Dificultate, DrumCuStats, Masiv } from '@/lib/types';
 import { normalize } from '@/lib/highlight';
 import RoadCard from '@/components/RoadCard';
+import PropunereModal from '@/components/PropunereModal';
 
 export default function Explorer({
   masive,
@@ -17,6 +18,7 @@ export default function Explorer({
   const [winterOnly, setWinterOnly] = useState(false);
   const [query, setQuery] = useState('');
   const [openDropdown, setOpenDropdown] = useState<'masiv' | 'filter' | null>(null);
+  const [propunereOpen, setPropunereOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -205,6 +207,15 @@ export default function Explorer({
             <span className="material-symbols-outlined">search_off</span>
             <p>Niciun drum găsit</p>
             <span>Încearcă să elimini un filtru sau să cauți alt termen.</span>
+            <button
+              type="button"
+              className="been-there-btn"
+              style={{ marginTop: 14 }}
+              onClick={() => setPropunereOpen(true)}
+            >
+              <span className="material-symbols-outlined">add_road</span>
+              Propune acest drum
+            </button>
           </div>
         ) : (
           grouped.map(([slug, roads]) => {
@@ -230,7 +241,20 @@ export default function Explorer({
             );
           })
         )}
+
+        {filtered.length > 0 && (
+          <div className="comment-form" style={{ borderTop: 'none', textAlign: 'center' }}>
+            <button type="button" className="been-there-btn" onClick={() => setPropunereOpen(true)}>
+              <span className="material-symbols-outlined">add_road</span>
+              Nu găsești un drum? Propune-l
+            </button>
+          </div>
+        )}
       </div>
+
+      {propunereOpen && (
+        <PropunereModal masive={masive} onClose={() => setPropunereOpen(false)} />
+      )}
     </div>
   );
 }

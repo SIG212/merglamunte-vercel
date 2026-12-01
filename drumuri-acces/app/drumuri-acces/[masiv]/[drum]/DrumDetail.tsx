@@ -12,7 +12,8 @@ import {
   vehicleInfo,
 } from '@/lib/vocabular';
 import { VehicleIcon } from '@/lib/icons';
-import { addComentariu, addLike, addVerificare } from '@/lib/actions';
+import { addComentariu, addLike, addPoza, addVerificare } from '@/lib/actions';
+import TurnstileWidget, { TURNSTILE_CONFIGURED } from '@/components/TurnstileWidget';
 
 function commentTimeLabel(createdAt: string): string {
   const daysAgo = Math.floor((Date.now() - new Date(createdAt).getTime()) / (1000 * 60 * 60 * 24));
@@ -172,7 +173,7 @@ export default function DrumDetail({
             </div>
           );
         })}
-        <AddPhotoTile />
+        <AddPhotoTile drumId={drum.id} />
       </div>
 
       <div className="section-title" id="comments-section">
@@ -191,16 +192,121 @@ export default function DrumDetail({
   );
 }
 
-function AddPhotoTile() {
+function AddPhotoTile({ drumId }: { drumId: number }) {
+  const [open, setOpen] = useState(false);
   return (
-    <button
-      type="button"
-      className="photo-tile add-photo"
-      onClick={() => window.alert('Poze se trimit spre moderare înainte de publicare.')}
+    <>
+      <button type="button" className="photo-tile add-photo" onClick={() => setOpen(true)}>
+        <span className="material-symbols-outlined">add_a_photo</span>
+        Adaugă poză
+      </button>
+      {open && <PhotoUploadModal drumId={drumId} onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
+function PhotoUploadModal({ drumId, onClose }: { drumId: number; onClose: () => void }) {
+  const [file, setFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const [token, setToken] = useState<string | null>(null);
+  const [error, setError] = useState('');
+  const [sent, setSent] = useState(false);
+  const [pending, startTransition] = useTransition();
+
+  function handleFile(f: File | null) {
+    setFile(f);
+    setError('');
+    if (preview) URL.revokeObjectURL(preview);
+    setPreview(f ? URL.createObjectURL(f) : null);
+  }
+
+  function handleSubmit() {
+    if (!file) {
+      setError('Alege o poză mai întâi.');
+      return;
+    }
+    if (TURNSTILE_CONFIGURED && !token) {
+      setError('Confirmă verificarea anti-spam.');
+      return;
+    }
+    setError('');
+    startTransition(async () => {
+      const formData = new FormData();
+      formData.set('poza', file);
+      const res = await addPoza(drumId, formData, token);
+      if (res.ok) {
+        setSent(true);
+      } else {
+        setError(res.error ?? 'A apărut o eroare.');
+      }
+    });
+  }
+
+  return (
+    <div
+      className="modal-overlay open"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <span className="material-symbols-outlined">add_a_photo</span>
-      Adaugă poză
-    </button>
+      <div className="modal-sheet">
+        <div className="modal-head">
+          <div className="modal-title">
+            <span className="material-symbols-outlined">add_a_photo</span>
+            Adaugă poză
+          </div>
+          <button type="button" className="modal-close" onClick={onClose}>
+            <span className="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        {sent ? (
+          <p className="comment-empty">
+            Mulțumim! Poza a fost trimisă spre moderare și va apărea aici odată aprobată.
+          </p>
+        ) : (
+          <>
+            <div className="verif-field">
+              <label
+                className="photo-tile"
+                style={{ width: '100%', height: 140, cursor: 'pointer', overflow: 'hidden' }}
+              >
+                {preview ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={preview}
+                    alt="Previzualizare"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                ) : (
+                  <>
+                    <span className="material-symbols-outlined">add_a_photo</span>
+                    Alege o poză (JPG, PNG sau WEBP, max 8MB)
+                  </>
+                )}
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  style={{ display: 'none' }}
+                  onChange={(e) => handleFile(e.target.files?.[0] ?? null)}
+                />
+              </label>
+            </div>
+            <TurnstileWidget onToken={setToken} />
+            {error && <p className="comment-empty">{error}</p>}
+            <button
+              type="button"
+              className="eng-btn submit-verif-btn"
+              onClick={handleSubmit}
+              disabled={pending || !file}
+            >
+              <span className="material-symbols-outlined">send</span>
+              {pending ? 'Se trimite…' : 'Trimite poza'}
+            </button>
+          </>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -226,15 +332,20 @@ function CommentsList({ comentarii }: { comentarii: Comentariu[] }) {
 
 function CommentForm({ drumId }: { drumId: number }) {
   const [text, setText] = useState('');
+  const [token, setToken] = useState<string | null>(null);
   const [status, setStatus] = useState<'idle' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
   const [pending, startTransition] = useTransition();
 
   function handleSubmit() {
     if (!text.trim()) return;
+    if (TURNSTILE_CONFIGURED && !token) {
+      setError('Confirmă verificarea anti-spam.');
+      setStatus('error');
+      return;
+    }
     startTransition(async () => {
-      // TODO: trimite tokenul real Cloudflare Turnstile odată configurate cheile.
-      const res = await addComentariu(drumId, text, null);
+      const res = await addComentariu(drumId, text, token);
       if (res.ok) {
         setText('');
         setStatus('sent');
@@ -262,6 +373,7 @@ function CommentForm({ drumId }: { drumId: number }) {
         value={text}
         onChange={(e) => setText(e.target.value)}
       />
+      <TurnstileWidget onToken={setToken} />
       {status === 'error' && <p className="comment-empty">{error}</p>}
       <button type="button" className="eng-btn" onClick={handleSubmit} disabled={pending || !text.trim()}>
         <span className="material-symbols-outlined">send</span>
@@ -276,6 +388,7 @@ function VerifModal({ drumId, onClose }: { drumId: number; onClose: () => void }
   const [vehicul, setVehicul] = useState<Vehicul | null>(null);
   const [rezultat, setRezultat] = useState<Rezultat | null>(null);
   const [comentariu, setComentariu] = useState('');
+  const [token, setToken] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [sent, setSent] = useState(false);
   const [pending, startTransition] = useTransition();
@@ -285,16 +398,19 @@ function VerifModal({ drumId, onClose }: { drumId: number; onClose: () => void }
       setError('Selectează mașina și cum a fost drumul înainte de a trimite.');
       return;
     }
+    if (TURNSTILE_CONFIGURED && !token) {
+      setError('Confirmă verificarea anti-spam.');
+      return;
+    }
     setError('');
     startTransition(async () => {
-      // TODO: trimite tokenul real Cloudflare Turnstile odată configurate cheile.
       const res = await addVerificare({
         drumId,
         dataParcurgere: date,
         vehicul,
         rezultat,
         comentariu,
-        turnstileToken: null,
+        turnstileToken: token,
       });
       if (res.ok) {
         setSent(true);
@@ -395,9 +511,10 @@ function VerifModal({ drumId, onClose }: { drumId: number; onClose: () => void }
                 Poze <span className="verif-optional">(opțional)</span>
               </label>
               <div className="photo-grid" style={{ marginTop: 2 }}>
-                <AddPhotoTile />
+                <AddPhotoTile drumId={drumId} />
               </div>
             </div>
+            <TurnstileWidget onToken={setToken} />
             {error && <p className="comment-empty">{error}</p>}
             <button
               type="button"
