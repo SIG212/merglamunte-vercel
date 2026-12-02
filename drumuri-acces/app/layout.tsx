@@ -36,7 +36,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             override them (see globals.css for why). */}
       </head>
       <body className="min-h-full flex flex-col">
-        <Script src="https://merglamunte.ro/cdn/components.js" strategy="beforeInteractive" />
+        {/* Served from this app's own /public/cdn (copy of repo-root cdn/),
+            not https://merglamunte.ro/cdn/components.js: that live file is
+            on the old cPanel host with no deploy automation, so edits here
+            were silently never reaching production. Keep both copies in
+            sync until the real merglamunte.ro DNS/Vercel cutover happens. */}
+        <Script src="/cdn/components.js" strategy="beforeInteractive" />
         <mlm-header></mlm-header>
         {children}
         <mlm-footer></mlm-footer>
