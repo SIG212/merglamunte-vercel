@@ -301,7 +301,7 @@ export default function TraseeApp() {
                 <input
                   type="text"
                   id="inp-oras"
-                  placeholder="Cluj-Napoca, Brașov..."
+                  placeholder="Introdu numele"
                   autoComplete="off"
                   spellCheck={false}
                 />

@@ -559,7 +559,7 @@ h1.page-title {
 .trasee-stat-chip { background:#f4f4f5;border-radius:0.6rem;padding:6px 4px;text-align:center; }
 
 @media(max-width:640px){
-  .trasee-filter-grid { grid-template-columns: 1fr 1fr !important; }
+  .trasee-filter-grid { grid-template-columns: 1fr !important; }
   .trasee-filter-grid #btn-search { grid-column: 1 / -1; width: 100%; }
 }
 
