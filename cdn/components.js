@@ -40,7 +40,7 @@ class MlmHeader extends HTMLElement {
       { href: 'https://merglamunte.ro/trasee', label: 'Trasee', icon: '⛰️' },
       { href: 'https://merglamunte.ro/meteo', label: 'Meteo', icon: '🌤️' },
       { href: 'https://merglamunte.ro/cabane', label: 'Cabane', icon: '🏠' },
-      { href: 'https://merglamunte.ro/drumuri-acces', label: 'Drumuri', icon: '🚗' },
+      { href: 'https://merglamunte.ro/drumuri', label: 'Drumuri', icon: '🚗' },
       { href: 'https://merglamunte.ro/avalansa', label: 'Avalanșă', icon: '❄️' },
     ];
   }

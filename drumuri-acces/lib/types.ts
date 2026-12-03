@@ -19,6 +19,8 @@ export interface Drum {
   durataText: string;
   dificultate: Dificultate;
   accesibilIarna: boolean;
+  seoTitle: string | null;
+  seoDescription: string | null;
 }
 
 export interface DrumCuStats extends Drum {

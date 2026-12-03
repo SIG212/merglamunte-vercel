@@ -2,6 +2,7 @@
 
 import { useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import {
   adminLogout,
   moderateComentariu,
@@ -58,19 +59,24 @@ export default function AdminDashboard({
             </span>
           )}
         </h1>
-        <button
-          type="button"
-          className="modal-close"
-          style={{ fontSize: 13, fontWeight: 700 }}
-          onClick={() =>
-            run(async () => {
-              await adminLogout();
-              router.push('/admin/drumuri-acces/login');
-            })
-          }
-        >
-          Ieși
-        </button>
+        <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+          <Link href="/admin/drumuri-acces/seo" className="modal-close" style={{ fontSize: 13, fontWeight: 700 }}>
+            SEO
+          </Link>
+          <button
+            type="button"
+            className="modal-close"
+            style={{ fontSize: 13, fontWeight: 700 }}
+            onClick={() =>
+              run(async () => {
+                await adminLogout();
+                router.push('/admin/drumuri-acces/login');
+              })
+            }
+          >
+            Ieși
+          </button>
+        </div>
       </div>
 
       <Section title={`Comentarii (${comentarii.length})`}>

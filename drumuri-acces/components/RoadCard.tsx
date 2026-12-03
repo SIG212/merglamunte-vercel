@@ -10,7 +10,7 @@ export default function RoadCard({ drum, query = '' }: { drum: DrumCuStats; quer
 
   return (
     <Link
-      href={`/drumuri-acces/${drum.masivSlug}/${drum.slug}`}
+      href={`/drumuri/${drum.masivSlug}/${drum.slug}`}
       className="road-card"
       data-diff={drum.dificultate}
     >

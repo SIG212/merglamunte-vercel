@@ -32,6 +32,19 @@ const nextConfig: NextConfig = {
         destination: "/trasee",
         permanent: true,
       },
+      // URL-ul public al secțiunii "Starea drumurilor" a devenit /drumuri
+      // (era /drumuri-acces). Păstrăm un redirect permanent ca linkurile
+      // vechi distribuite/indexate să nu se rupă.
+      {
+        source: "/drumuri-acces",
+        destination: "/drumuri",
+        permanent: true,
+      },
+      {
+        source: "/drumuri-acces/:path*",
+        destination: "/drumuri/:path*",
+        permanent: true,
+      },
     ];
   },
 };

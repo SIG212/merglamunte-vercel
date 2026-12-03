@@ -273,7 +273,7 @@ h1.page-title {
   .meta-item { white-space: normal; }
 }
 
-/* ── Pagina de detaliu drum (/drumuri-acces/[masiv]/[drum]) ── */
+/* ── Pagina de detaliu drum (/drumuri/[masiv]/[drum]) ── */
 .detail-wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 64px; }
 .back-link {
   display: inline-flex; align-items: center; gap: 4px;

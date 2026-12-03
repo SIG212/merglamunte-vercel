@@ -45,7 +45,7 @@ export default function MasivDrumuriList({
       <div className="page-header">
         <div className="page-header-inner">
           <div className="page-label">
-            <Link href="/drumuri-acces">MergLaMunte</Link>
+            <Link href="/drumuri">MergLaMunte</Link>
           </div>
           <h1 className="page-title">{masiv.nume}</h1>
           <p className="page-desc">

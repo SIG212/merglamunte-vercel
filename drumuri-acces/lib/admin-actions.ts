@@ -124,7 +124,7 @@ export async function moderateComentariu(id: number, approve: boolean) {
   await assertAdmin();
   if (approve) await sql`update comentarii set approved = true where id = ${id}`;
   else await sql`delete from comentarii where id = ${id}`;
-  revalidatePath('/drumuri-acces', 'layout');
+  revalidatePath('/drumuri', 'layout');
   revalidatePath('/admin/drumuri-acces');
 }
 
@@ -132,7 +132,7 @@ export async function moderatePoza(id: number, approve: boolean) {
   await assertAdmin();
   if (approve) await sql`update poze set approved = true where id = ${id}`;
   else await sql`delete from poze where id = ${id}`;
-  revalidatePath('/drumuri-acces', 'layout');
+  revalidatePath('/drumuri', 'layout');
   revalidatePath('/admin/drumuri-acces');
 }
 
@@ -140,7 +140,7 @@ export async function moderateVerificare(id: number, approve: boolean) {
   await assertAdmin();
   if (approve) await sql`update verificari_drum set approved = true where id = ${id}`;
   else await sql`delete from verificari_drum where id = ${id}`;
-  revalidatePath('/drumuri-acces', 'layout');
+  revalidatePath('/drumuri', 'layout');
   revalidatePath('/admin/drumuri-acces');
 }
 
@@ -148,4 +148,53 @@ export async function moderatePropunere(id: number, status: 'approved' | 'reject
   await assertAdmin();
   await sql`update propuneri_drumuri set status = ${status} where id = ${id}`;
   revalidatePath('/admin/drumuri-acces');
+}
+
+export interface DrumSeoRow {
+  id: number;
+  masivSlug: string;
+  masivNume: string;
+  slug: string;
+  numeStart: string;
+  numeFinal: string;
+  seoTitle: string | null;
+  seoDescription: string | null;
+}
+
+export async function getDrumuriSeo(): Promise<DrumSeoRow[]> {
+  await assertAdmin();
+  const rows = await sql`
+    select d.id, m.slug as "masivSlug", m.nume as "masivNume", d.slug,
+           d.nume_start as "numeStart", d.nume_final as "numeFinal",
+           d.seo_title as "seoTitle", d.seo_description as "seoDescription"
+    from drumuri d
+    join masive m on m.id = d.masiv_id
+    where d.activ
+    order by m.nume, d.nume_start
+  `;
+  return rows as unknown as DrumSeoRow[];
+}
+
+export async function updateDrumSeo(
+  id: number,
+  seoTitle: string,
+  seoDescription: string
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  await assertAdmin();
+  const title = seoTitle.trim() || null;
+  const description = seoDescription.trim() || null;
+  await sql`
+    update drumuri
+    set seo_title = ${title}, seo_description = ${description}
+    where id = ${id}
+  `;
+  const row = (
+    await sql`
+      select m.slug as "masivSlug", d.slug from drumuri d join masive m on m.id = d.masiv_id
+      where d.id = ${id}
+    `
+  )[0] as { masivSlug: string; slug: string } | undefined;
+  if (row) revalidatePath(`/drumuri/${row.masivSlug}/${row.slug}`);
+  revalidatePath('/admin/drumuri-acces/seo');
+  return { ok: true };
 }

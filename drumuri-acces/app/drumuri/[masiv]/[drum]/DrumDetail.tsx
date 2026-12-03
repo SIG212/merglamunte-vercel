@@ -46,15 +46,15 @@ export default function DrumDetail({
 
   return (
     <div className="detail-wrap">
-      <Link href="/drumuri-acces" className="back-link">
+      <Link href="/drumuri" className="back-link">
         <span className="material-symbols-outlined">arrow_back</span>
         Înapoi la listă
       </Link>
 
       <div className="breadcrumb">
-        <Link href="/drumuri-acces">Acasă</Link>
+        <Link href="/drumuri">Acasă</Link>
         <span className="sep">›</span>
-        <Link href={`/drumuri-acces/${masiv.slug}`}>{masiv.nume}</Link>
+        <Link href={`/drumuri/${masiv.slug}`}>{masiv.nume}</Link>
         <span className="sep">›</span>
         <span>
           {drum.numeStart} – {drum.numeFinal}

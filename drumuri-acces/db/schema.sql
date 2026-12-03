@@ -20,6 +20,8 @@ create table if not exists drumuri (
   dificultate smallint not null check (dificultate in (1, 2, 3)),
   accesibil_iarna boolean not null default false,
   activ boolean not null default true,
+  seo_title text,                   -- override manual din admin pentru <title>; NULL = generat automat
+  seo_description text,             -- override manual din admin pentru meta description; NULL = generat automat
   created_at timestamptz not null default now(),
   unique (masiv_id, slug)
 );

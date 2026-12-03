@@ -13,11 +13,19 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     getDrumBySlug(masivSlug, drumSlug),
   ]);
   if (!masiv || !drum) return { title: 'Drum de acces | MergLaMunte' };
-  const title = `${drum.numeStart} → ${drum.numeFinal} | ${masiv.nume} | MergLaMunte`;
-  return {
-    title,
-    description: roadCaption(drum.dificultate, drum.accesibilIarna),
-  };
+
+  // seo_title / seo_description sunt setate manual din admin
+  // (/admin/drumuri-acces/seo) și au prioritate față de titlul/descrierea
+  // generate automat — util pentru a viza termeni de căutare specifici
+  // (ex. "stare drum stâna lui burnei; drum burnei; drum nucșoara-burnei").
+  const title = drum.seoTitle?.trim() || `${drum.numeStart} → ${drum.numeFinal} | ${masiv.nume} | MergLaMunte`;
+  const description =
+    drum.seoDescription?.trim() || roadCaption(drum.dificultate, drum.accesibilIarna);
+  const keywords = drum.seoTitle
+    ? drum.seoTitle.split(';').map((k) => k.trim()).filter(Boolean)
+    : undefined;
+
+  return { title, description, keywords };
 }
 
 export default function DrumDetailPage({ params }: { params: Params }) {

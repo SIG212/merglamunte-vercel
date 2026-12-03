@@ -108,7 +108,7 @@ export default function HomePage() {
         </div>
         <div className="card-content">
           <Link
-            href="/drumuri-acces"
+            href="/drumuri"
             className="bg-white text-amber-700 px-10 py-4 rounded-2xl font-bold w-fit transition hover:bg-amber-50 inline-block text-center"
           >
             Vezi drumurile de acces

@@ -16,13 +16,14 @@ export async function getMasivBySlug(slug: string): Promise<Masiv | null> {
 }
 
 // Listă flat cu toate statisticile agregate — folosită de pagina
-// /drumuri-acces (explorer filtrabil) și de /drumuri-acces/[masiv].
+// /drumuri (explorer filtrabil) și de /drumuri/[masiv].
 export async function getDrumuri(filtruMasivSlug?: string): Promise<DrumCuStats[]> {
   const rows = await sql`
     select
       d.id, d.masiv_id as "masivId", m.slug as "masivSlug", d.slug,
       d.nume_start as "numeStart", d.nume_final as "numeFinal",
       d.durata_text as "durataText", d.dificultate, d.accesibil_iarna as "accesibilIarna",
+      d.seo_title as "seoTitle", d.seo_description as "seoDescription",
       coalesce(l.cnt, 0)::int as likes,
       coalesce(c.cnt, 0)::int as comentarii,
       coalesce(p.cnt, 0)::int as poze,
@@ -61,6 +62,8 @@ export async function getDrumuri(filtruMasivSlug?: string): Promise<DrumCuStats[
       durataText: row.durataText,
       dificultate: row.dificultate,
       accesibilIarna: row.accesibilIarna,
+      seoTitle: row.seoTitle,
+      seoDescription: row.seoDescription,
       likes: row.likes,
       comentarii: row.comentarii,
       poze: row.poze,
