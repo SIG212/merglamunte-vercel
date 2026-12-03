@@ -217,6 +217,29 @@ class MlmHeader extends HTMLElement {
         }
         .mlm-hdr__logo em { color: #059669; font-style: normal; }
 
+        .mlm-hdr__brand {
+          display: flex;
+          align-items: baseline;
+          gap: 0.6rem;
+          flex-shrink: 0;
+          min-width: 0;
+        }
+        .mlm-hdr__powered {
+          display: none;
+          font-family: 'Outfit', sans-serif;
+          font-size: 0.625rem;
+          font-weight: 700;
+          letter-spacing: 0.03em;
+          color: #a1a1aa;
+          text-decoration: none;
+          white-space: nowrap;
+          transition: color 0.15s;
+        }
+        .mlm-hdr__powered:hover { color: #059669; }
+        @media (min-width: 480px) {
+          .mlm-hdr__powered { display: inline-block; }
+        }
+
         /* Desktop nav */
         .mlm-hdr__nav {
           display: none;
@@ -281,9 +304,12 @@ class MlmHeader extends HTMLElement {
       </style>
 
       <div class="mlm-hdr">
-        <a href="https://merglamunte.ro" class="mlm-hdr__logo">
-          merglamunte<em>.ro</em>
-        </a>
+        <div class="mlm-hdr__brand">
+          <a href="https://merglamunte.ro" class="mlm-hdr__logo">
+            merglamunte<em>.ro</em>
+          </a>
+          <a href="https://dus-intors.ro" target="_blank" rel="noopener" class="mlm-hdr__powered">Powered by dus-intors.ro</a>
+        </div>
         <nav aria-label="Navigație principală">
           <ul class="mlm-hdr__nav">
             ${this.navLinks.map(l => `
@@ -507,7 +533,9 @@ class MlmFooter extends HTMLElement {
         /* Bottom row: copyright */
         .mlm-ftr__bottom {
           display: flex;
-          justify-content: center;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.5rem;
         }
         .mlm-ftr__copy {
           font-family: 'Outfit', sans-serif;
@@ -515,6 +543,18 @@ class MlmFooter extends HTMLElement {
           text-transform: uppercase; letter-spacing: 0.3em;
           color: #d4d4d8;
         }
+        .mlm-ftr__powered {
+          font-family: 'Outfit', sans-serif;
+          font-size: 0.6875rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: 0.15em;
+          color: #d4d4d8;
+        }
+        .mlm-ftr__powered a {
+          color: #71717a;
+          text-decoration: none;
+          transition: color 0.15s;
+        }
+        .mlm-ftr__powered a:hover { color: #059669; }
       </style>
 
       <div class="mlm-ftr">
@@ -551,6 +591,7 @@ class MlmFooter extends HTMLElement {
 
         <div class="mlm-ftr__bottom">
           <p class="mlm-ftr__copy">© ${year} merglamunte.ro</p>
+          <p class="mlm-ftr__powered">Powered by <a href="https://dus-intors.ro" target="_blank" rel="noopener">dus-intors.ro</a></p>
         </div>
       </div>
     `;

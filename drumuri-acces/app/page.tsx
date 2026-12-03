@@ -169,6 +169,18 @@ export default function HomePage() {
           </button>
         </div>
       </section>
+
+      <p className="md:col-span-12 text-center text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">
+        Powered by{' '}
+        <a
+          href="https://dus-intors.ro"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-zinc-500 hover:text-emerald-600 transition"
+        >
+          dus-intors.ro
+        </a>
+      </p>
     </main>
   );
 }
