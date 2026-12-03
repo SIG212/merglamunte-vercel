@@ -15,8 +15,12 @@ export default function AdminLoginPage() {
     startTransition(async () => {
       const res = await adminLogin(password);
       if (res.ok) {
+        // Doar push: un router.refresh() imediat după push rescrie/anulează
+        // navigarea în curs (am verificat — cu amândouă, clientul re-cerea
+        // pagina /login veche în loc să navigheze spre /admin/drumuri-acces),
+        // așa că utilizatorul rămânea blocat pe ecranul de login după o
+        // parolă corectă.
         router.push('/admin/drumuri-acces');
-        router.refresh();
       } else {
         setError(res.error ?? 'Eroare la autentificare.');
       }

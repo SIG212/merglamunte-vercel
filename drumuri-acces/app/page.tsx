@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import VoteWidget from '@/components/VoteWidget';
 
 export default function HomePage() {
   return (
@@ -40,6 +39,31 @@ export default function HomePage() {
         <div className="card-content">
           <Link href="/meteo" className="btn-action w-full py-4 rounded-2xl font-bold mt-8 block">
             Vezi condițiile
+          </Link>
+        </div>
+      </section>
+
+      <section className="md:col-span-12 bento-card bg-amber-600 p-10 md:p-16 text-white flex flex-col md:flex-row items-center justify-between gap-10">
+        <i className="fa-solid fa-road bg-icon" style={{ opacity: 0.15 }} />
+        <div className="card-content flex-1 text-center md:text-left">
+          <p className="text-amber-100 font-bold text-xs uppercase tracking-[0.15em] mb-3">
+            Vreau să ajung cu mașina
+          </p>
+          <h2 className="text-4xl md:text-5xl font-black leading-tight tracking-tight">
+            Starea drumurilor de acces
+          </h2>
+          <p className="mt-4 text-amber-100/80 text-lg font-medium max-w-xl">
+            Listă cu drumurile de acces către traseele de munte: durată, tipul de mașină
+            recomandat și accesibilitate iarna. Sunt confirmate de alți membri care au trecut
+            pe acolo.
+          </p>
+        </div>
+        <div className="card-content">
+          <Link
+            href="/drumuri"
+            className="bg-white text-amber-700 px-10 py-4 rounded-2xl font-bold w-fit transition hover:bg-amber-50 inline-block text-center"
+          >
+            Vezi drumurile de acces
           </Link>
         </div>
       </section>
@@ -88,57 +112,6 @@ export default function HomePage() {
           >
             Evaluează riscul
           </Link>
-        </div>
-      </section>
-
-      <section className="md:col-span-12 bento-card bg-amber-600 p-10 md:p-16 text-white flex flex-col md:flex-row items-center justify-between gap-10">
-        <i className="fa-solid fa-road bg-icon" style={{ opacity: 0.15 }} />
-        <div className="card-content flex-1 text-center md:text-left">
-          <p className="text-amber-100 font-bold text-xs uppercase tracking-[0.15em] mb-3">
-            Vreau să ajung cu mașina
-          </p>
-          <h2 className="text-4xl md:text-5xl font-black leading-tight tracking-tight">
-            Starea drumurilor de acces
-          </h2>
-          <p className="mt-4 text-amber-100/80 text-lg font-medium max-w-xl">
-            Un catalog cu drumurile de acces către poteci și cabane: durată, dificultate pe o
-            scară 1–3 și accesibilitate iarna, confirmate de alți membri care au trecut recent pe
-            acolo.
-          </p>
-        </div>
-        <div className="card-content">
-          <Link
-            href="/drumuri"
-            className="bg-white text-amber-700 px-10 py-4 rounded-2xl font-bold w-fit transition hover:bg-amber-50 inline-block text-center"
-          >
-            Vezi drumurile de acces
-          </Link>
-        </div>
-      </section>
-
-      <section className="md:col-span-12 bento-card bg-orange-500 p-10 md:p-16 text-white flex flex-col md:flex-row items-center justify-between gap-10">
-        <i className="fa-solid fa-users bg-icon text-white" style={{ opacity: 0.15 }} />
-        <div className="card-content flex-1 text-center md:text-left">
-          <div className="inline-block bg-black/20 px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-6">
-            În Lucru
-          </div>
-          <p className="text-orange-100 font-bold text-xs uppercase tracking-[0.15em] mb-3">
-            Nu am cu cine să merg
-          </p>
-          <h2 className="text-4xl md:text-5xl font-black leading-tight tracking-tight">
-            Găsește parteneri
-          </h2>
-          <p className="mt-4 text-orange-100/80 text-lg font-medium max-w-xl">
-            Un web-app în care poți crea activități (drumeție, alergat (prin oraș sau trail),
-            ciclism (MTB sau de șosea), schi) și să găsești parteneri de sport. Sau poți
-            participa la activități ale ghizilor sau instructorilor.
-          </p>
-        </div>
-        <div className="card-content flex flex-col items-center">
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] mb-4 text-orange-200">
-            Votează ideea
-          </p>
-          <VoteWidget />
         </div>
       </section>
 
