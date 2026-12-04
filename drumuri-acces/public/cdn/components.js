@@ -225,7 +225,7 @@ class MlmHeader extends HTMLElement {
           min-width: 0;
         }
         .mlm-hdr__powered {
-          display: none;
+          display: inline-block;
           font-family: 'Outfit', sans-serif;
           font-size: 0.625rem;
           font-weight: 700;
@@ -236,8 +236,12 @@ class MlmHeader extends HTMLElement {
           transition: color 0.15s;
         }
         .mlm-hdr__powered:hover { color: #059669; }
+        /* Pe telefoane înguste arătăm doar "dus-intors.ro" (fără prefixul
+           "Powered by ") ca să nu intre în coliziune cu butonul-burger;
+           textul complet revine de la 480px în sus. */
+        .mlm-hdr__powered-prefix { display: none; }
         @media (min-width: 480px) {
-          .mlm-hdr__powered { display: inline-block; }
+          .mlm-hdr__powered-prefix { display: inline; }
         }
 
         /* Desktop nav */
@@ -308,7 +312,7 @@ class MlmHeader extends HTMLElement {
           <a href="https://merglamunte.ro" class="mlm-hdr__logo">
             merglamunte<em>.ro</em>
           </a>
-          <a href="https://dus-intors.ro" target="_blank" rel="noopener" class="mlm-hdr__powered">Powered by dus-intors.ro</a>
+          <a href="https://dus-intors.ro" target="_blank" rel="noopener" class="mlm-hdr__powered"><span class="mlm-hdr__powered-prefix">Powered by </span>dus-intors.ro</a>
         </div>
         <nav aria-label="Navigație principală">
           <ul class="mlm-hdr__nav">
