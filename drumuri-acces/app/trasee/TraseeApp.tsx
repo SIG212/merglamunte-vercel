@@ -130,7 +130,18 @@ export default function TraseeApp() {
     }
 
     async function porneste() {
-      if (!userLat || !userLng) { setStatus('Alege mai întâi un oraș de plecare.', 'err'); return; }
+      if (!userLat || !userLng) {
+        // Userul a scris un oraș identic cu unul din listă, dar n-a apăsat
+        // explicit pe sugestie (ex. a dat Enter prea devreme sau direct pe
+        // "Caută") — încercăm să-l rezolvăm automat înainte să cerem reselectare.
+        const resolved = await resolveTypedCity();
+        if (!resolved) { setStatus('Alege mai întâi un oraș de plecare.', 'err'); return; }
+      }
+      // resolveTypedCity() setează userLat/userLng prin closure; TS nu poate
+      // deduce asta peste un await, deci recopiem într-o const local
+      // nenulă explicit (altfel garda de mai sus e redundantă aici).
+      if (userLat == null || userLng == null) { setStatus('Alege mai întâi un oraș de plecare.', 'err'); return; }
+      const origin = { lat: userLat, lng: userLng };
       const maxSecs = Number((document.getElementById('sel-timp') as HTMLSelectElement).value);
       const dif = (document.getElementById('sel-dif') as HTMLSelectElement).value;
       const btn = document.getElementById('btn-search') as HTMLButtonElement;
@@ -138,7 +149,7 @@ export default function TraseeApp() {
       const candidati = dedup(TRASEE)
         .filter(t => { if (!t.lat || !t.lng) return false; if (dif && (t.dificultate || '') !== dif) return false; return true; })
         .map(t => ({ t, key: `${t.lat.toFixed(5)},${t.lng.toFixed(5)}`, lat: t.lat, lng: t.lng }));
-      const cacheKey = `${userLat.toFixed(4)},${userLng.toFixed(4)}`;
+      const cacheKey = `${origin.lat.toFixed(4)},${origin.lng.toFixed(4)}`;
       if (!distCache[cacheKey]) distCache[cacheKey] = {};
       const c = distCache[cacheKey];
       const uniqueCoords = [...new Map(candidati.filter(d => c[d.key] === undefined).map(d => [d.key, d])).values()];
@@ -147,7 +158,7 @@ export default function TraseeApp() {
       if (hd0) hd0.style.display = 'none';
       if (uniqueCoords.length > 0) {
         showProgress(true);
-        const fresh = await calcOSRM({ lat: userLat, lng: userLng }, uniqueCoords);
+        const fresh = await calcOSRM(origin, uniqueCoords);
         Object.assign(c, fresh);
         try { localStorage.setItem(LS_KEY, JSON.stringify(distCache)); } catch {}
         showProgress(false);
@@ -187,25 +198,56 @@ export default function TraseeApp() {
       });
       acList.style.display = 'block';
     }
+    let lastSelectedName: string | null = null;
     function selectAc(it: any) {
-      inp.value = it.name; userLat = it.lat; userLng = it.lng; distCache = {}; closeAc();
+      inp.value = it.name; userLat = it.lat; userLng = it.lng; lastSelectedName = it.name; distCache = {}; closeAc();
       setStatus(`✓ ${it.name} — apasă Caută`, 'ok');
     }
-    async function nominatimSearch(q: string) {
+    type CitySuggestion = { name: string; sub: string; lat: number; lng: number };
+    async function geocodeCity(q: string): Promise<CitySuggestion[]> {
       try {
         const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=5&countrycodes=ro&addressdetails=1&accept-language=ro`, { headers: { 'User-Agent': 'MergLaMunte/1.0' } });
         const data = await res.json();
-        renderAc(data.filter((d: any) => ['city', 'town', 'village', 'municipality', 'administrative'].includes(d.type) || ['city', 'town', 'village'].includes(d.addresstype)).map((d: any) => ({
+        return data.filter((d: any) => ['city', 'town', 'village', 'municipality', 'administrative'].includes(d.type) || ['city', 'town', 'village'].includes(d.addresstype)).map((d: any) => ({
           name: d.name || d.display_name.split(',')[0],
           sub: [d.address?.county, 'România'].filter(Boolean).join(', '),
           lat: parseFloat(d.lat),
           lng: parseFloat(d.lon),
-        })));
-      } catch { closeAc(); }
+        }));
+      } catch { return []; }
+    }
+    async function nominatimSearch(q: string) {
+      renderAc(await geocodeCity(q));
+    }
+    // Rezolvă textul scris de mână ca oraș de plecare, chiar dacă userul n-a
+    // apăsat pe o sugestie din listă — util când a scris exact (sau aproape
+    // exact) numele unei localități valide și a dat direct Enter/Caută.
+    async function resolveTypedCity(): Promise<boolean> {
+      const v = inp.value.trim();
+      if (v.length < 2) return false;
+      const norm = (s: string) => s.trim().toLowerCase();
+      // 1. Caută printre sugestiile deja afișate/cunoscute.
+      let match = acItems.find(it => norm(it.name) === norm(v));
+      // 2. Dacă nu sunt sugestii încărcate (sau userul a scris fără să mai
+      //    aștepte autocomplete-ul), facem o căutare proaspătă și căutăm o
+      //    potrivire exactă (case-insensitive) în rezultate.
+      if (!match) {
+        const fresh = await geocodeCity(v);
+        match = fresh.find(it => norm(it.name) === norm(v)) || fresh[0];
+      }
+      if (!match) return false;
+      selectAc(match);
+      return true;
     }
     const onInput = (e: Event) => {
       if (acTimer) clearTimeout(acTimer);
       const v = (e.target as HTMLInputElement).value.trim();
+      // Orice editare invalidează selecția anterioară, în afară de cazul în
+      // care textul rămâne identic cu orașul deja ales (ex. focus/blur fără
+      // modificare reală).
+      if (v.toLowerCase() !== (lastSelectedName || '').toLowerCase()) {
+        userLat = null; userLng = null;
+      }
       if (v.length < 2) { closeAc(); return; }
       acTimer = setTimeout(() => nominatimSearch(v), 350);
     };
