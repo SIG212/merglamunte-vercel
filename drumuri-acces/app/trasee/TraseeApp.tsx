@@ -301,7 +301,7 @@ export default function TraseeApp() {
                 <input
                   type="text"
                   id="inp-oras"
-                  placeholder="Introdu numele"
+                  placeholder="Localitatea de plecare"
                   autoComplete="off"
                   spellCheck={false}
                 />
